@@ -73,7 +73,7 @@ export const reroute: Reroute = ({ url }) => {
 }
 `
 fs.writeFileSync(path.join(root, 'packages/frontend/src/hooks.ts'), hooks, 'utf8')
-replaceOnce('packages/frontend/svelte.config.js', "\tkit: {\n\t\tadapter: adapter({\n\t\t\tfallback: 'index.html',\n\t\t}),\n\t},", "\tkit: {\n\t\tpaths: { relative: 'always' },\n\t\tadapter: adapter({\n\t\t\tfallback: 'index.html',\n\t\t}),\n\t},")
+replaceOnce('packages/frontend/svelte.config.js', "\tkit: {\n\t\tadapter: adapter({\n\t\t\tfallback: 'index.html',\n\t\t}),\n\t},", "\tkit: {\n\t\tpaths: { relative: true },\n\t\tadapter: adapter({\n\t\t\tfallback: 'index.html',\n\t\t}),\n\t},")
 replaceOnce('packages/frontend/src/routes/+layout.svelte', "\timport Footer from '$lib/views/Footer.svelte'", "\timport { loadRuntimeConfig } from '$lib/home-assistant'\n\timport Footer from '$lib/views/Footer.svelte'")
 replaceOnce('packages/frontend/src/routes/+layout.svelte', '\tonMount(() => {\n\t\tinitStores()\n\t})', '\tonMount(() => {\n\t\tvoid loadRuntimeConfig()\n\t\tinitStores()\n\t})')
 replaceOnce('packages/frontend/src/routes/+layout.svelte', "href={$status?.theme_favicon || '/favicon.png'}", "href={$status?.theme_favicon || 'favicon.png'}")
