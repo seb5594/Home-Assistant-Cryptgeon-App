@@ -67,4 +67,4 @@ RUN chmod +x /opt/cryptgeon/cryptgeon \
 
 EXPOSE 8098 8099
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:8098/healthz || exit 1
+    CMD ["CMD-SHELL", "curl -fsS http://127.0.0.1:8098/healthz"]
