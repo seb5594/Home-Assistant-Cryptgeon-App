@@ -1,0 +1,4 @@
+#!/command/with-contenv bashio
+set -euo pipefail
+bashio::log.info "Starting Nginx ingress and optional reverse-proxy listener."
+exec nginx -g 'daemon off;'

@@ -1,0 +1,6 @@
+.engine/
+__pycache__/
+*.py[cod]
+build/
+dist/
+.env

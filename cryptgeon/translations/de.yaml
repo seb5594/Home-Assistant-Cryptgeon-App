@@ -1,0 +1,64 @@
+configuration:
+  public_url:
+    name: Öffentliche HTTPS-URL
+    description: >-
+      Basis-URL für erzeugte Notiz-Links, zum Beispiel https://notes.example.com.
+      Einen HTTPS-Reverse-Proxy zum optionalen Port 8098 separat einrichten.
+  size_limit:
+    name: Maximale Notizgröße
+    description: Maximale Größe einer verschlüsselten Notiz oder Datei (Byte-Einheit, etwa 4 MiB).
+  max_views:
+    name: Maximale Aufrufe
+    description: Maximale Anzahl an Ansichten einer Notiz vor der Löschung.
+  max_expiration:
+    name: Maximale Gültigkeit (Minuten)
+    description: Maximale Lebensdauer einer Notiz in Minuten.
+  allow_advanced:
+    name: Erweiterte Optionen erlauben
+    description: Nutzern erlauben, Aufrufzahl und Gültigkeit der Notiz festzulegen.
+  allow_files:
+    name: Datei-Uploads erlauben
+    description: Verschlüsselte Dateianhänge erlauben.
+  id_length:
+    name: Länge der Notiz-ID (Bytes)
+    description: Länge erzeugter Notiz-IDs; ändert nicht die Verschlüsselungsstärke.
+  verbosity:
+    name: Backend-Logstufe
+    description: Ausführlichkeit der Cryptgeon-Backend-Logs.
+  cache_prefix:
+    name: Cache-Präfix
+    description: Präfix für Cryptgeon-Schlüssel in Valkey.
+  cache_max_memory:
+    name: Valkey-Speicherlimit
+    description: RAM-Obergrenze des flüchtigen Caches, zum Beispiel 256mb.
+  extra_size_limit:
+    name: Größenlimit für Zusatzdaten (Bytes)
+    description: Maximale Größe von Notiz-Metadaten zusätzlich zum verschlüsselten Inhalt.
+  imprint_url:
+    name: Impressums-URL
+    description: Optionale URL zu einer externen Impressumsseite.
+  imprint_html:
+    name: Impressum-HTML
+    description: Optionales vertrauenswürdiges HTML für die Impressumsseite.
+  theme:
+    name: Erscheinungsbild
+    description: Logo, Titel und Hinweise der Notizoberfläche anpassen.
+    fields:
+      image:
+        name: Logo-URL
+        description: Öffentlich erreichbare Bild-URL für das Kopfzeilenlogo.
+      text:
+        name: Beschreibungstext
+        description: Text unter dem Logo.
+      page_title:
+        name: Seitentitel
+        description: Titel im Browser-Tab.
+      favicon:
+        name: Favicon-URL
+        description: Öffentlich erreichbare URL für das Favicon.
+      new_note_notice:
+        name: Speicherhinweis anzeigen
+        description: Darauf hinweisen, dass Notizen nur vorübergehend im Arbeitsspeicher gespeichert werden.
+      home_link:
+        name: Startseiten-Link anzeigen
+        description: Einen Startseiten-Link in der Fußzeile anzeigen.

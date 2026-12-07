@@ -1,0 +1,3 @@
+build_from:
+  amd64: ghcr.io/seb5594/home-assistant-base:3.25-2026.11.1
+  aarch64: ghcr.io/seb5594/home-assistant-base:3.25-2026.11.1

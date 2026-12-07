@@ -1,0 +1,6 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+if test "$1" -ne 0 && test "$1" -ne 256; then
+    bashio::log.warning "Cryptgeon exited with code $1, halting container..."
+    exec /run/s6/basedir/bin/halt
+fi
