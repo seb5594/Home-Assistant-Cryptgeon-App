@@ -1,0 +1,64 @@
+name: Cryptgeon
+version: "3.0.0-rc.4.2026.12.07"
+slug: cryptgeon
+description: "Ephemeral, client-side encrypted notes and file sharing from Home Assistant."
+url: https://github.com/seb5594/Home-Assistant-Cryptgeon-App
+arch:
+  - amd64
+  - aarch64
+stage: experimental
+startup: services
+boot: auto
+init: false
+ingress: true
+ingress_port: 8099
+ingress_entry: /
+panel_icon: mdi:note-text-outline
+panel_title: Cryptgeon
+watchdog: "http://[HOST]:8098/healthz"
+ports:
+  8098/tcp: null
+ports_description:
+  8098/tcp: Optional direct HTTP listener for a trusted HTTPS reverse proxy
+options:
+  public_url: ""
+  size_limit: 4 MiB
+  max_views: 100
+  max_expiration: 360
+  allow_advanced: true
+  allow_files: true
+  id_length: 32
+  verbosity: warn
+  cache_prefix: "cryptgeon:"
+  cache_max_memory: 256mb
+  extra_size_limit: 512
+  imprint_url: ""
+  imprint_html: ""
+  theme:
+    image: ""
+    text: ""
+    page_title: ""
+    favicon: ""
+    new_note_notice: true
+    home_link: true
+schema:
+  public_url: str
+  size_limit: str
+  max_views: int(1,)
+  max_expiration: int(1,)
+  allow_advanced: bool
+  allow_files: bool
+  id_length: int(4,128)
+  verbosity: list(error|warn|info|debug|trace)
+  cache_prefix: str
+  cache_max_memory: str
+  extra_size_limit: int(0,)
+  imprint_url: str
+  imprint_html: str
+  theme:
+    image: str
+    text: str
+    page_title: str
+    favicon: str
+    new_note_notice: bool
+    home_link: bool

@@ -1,0 +1,49 @@
+#!/command/with-contenv bashio
+set -euo pipefail
+
+bashio::log.info "Waiting for local Valkey cache..."
+for _ in $(seq 1 40); do
+    if valkey-cli -h 127.0.0.1 -p 6379 ping >/dev/null 2>&1; then
+        break
+    fi
+    sleep 0.5
+done
+if ! valkey-cli -h 127.0.0.1 -p 6379 ping >/dev/null 2>&1; then
+    bashio::log.fatal "Valkey did not respond in time."
+    exit 1
+fi
+
+export CACHE="redis://127.0.0.1:6379"
+export CACHE_PREFIX="$(bashio::config 'cache_prefix')"
+export SIZE_LIMIT="$(bashio::config 'size_limit')"
+export MAX_VIEWS="$(bashio::config 'max_views')"
+export MAX_EXPIRATION="$(bashio::config 'max_expiration')"
+export ALLOW_ADVANCED="$(bashio::config 'allow_advanced')"
+export ALLOW_FILES="$(bashio::config 'allow_files')"
+export ID_LENGTH="$(bashio::config 'id_length')"
+export VERBOSITY="$(bashio::config 'verbosity')"
+export EXTRA_SIZE_LIMIT="$(bashio::config 'extra_size_limit')"
+export IMPRINT_URL="$(bashio::config 'imprint_url')"
+export IMPRINT_HTML="$(bashio::config 'imprint_html')"
+export THEME_IMAGE="$(bashio::config 'theme.image')"
+export THEME_TEXT="$(bashio::config 'theme.text')"
+export THEME_PAGE_TITLE="$(bashio::config 'theme.page_title')"
+export THEME_FAVICON="$(bashio::config 'theme.favicon')"
+export THEME_NEW_NOTE_NOTICE="$(bashio::config 'theme.new_note_notice')"
+export THEME_HOME_LINK="$(bashio::config 'theme.home_link')"
+
+PUBLIC_URL="$(bashio::config 'public_url')"
+if [[ -n "${PUBLIC_URL}" && ! "${PUBLIC_URL}" =~ ^https://[^/?#[:space:]]+(/[^?#[:space:]]*)?$ ]]; then
+    bashio::log.fatal "Public URL must be an HTTPS URL without a query string or fragment."
+    exit 1
+fi
+while [[ "${PUBLIC_URL}" == */ ]]; do
+    PUBLIC_URL="${PUBLIC_URL%/}"
+done
+mkdir -p /run/cryptgeon
+jq -cn --arg publicUrl "${PUBLIC_URL}" '{publicUrl:$publicUrl}' > /run/cryptgeon/config.json
+chmod 0644 /run/cryptgeon/config.json
+
+bashio::log.info "Starting Cryptgeon ${CRYPTGEON_VERSION:-v3.0.0-rc.4}."
+cd /opt/cryptgeon
+exec /opt/cryptgeon/cryptgeon

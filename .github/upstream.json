@@ -1,0 +1,15 @@
+{
+  "versionArgument": "CRYPTGEON_VERSION",
+  "majorUpdates": "approval",
+  "source": {
+    "provider": "github",
+    "repository": "cupcakearmy/cryptgeon",
+    "includePrereleases": true
+  },
+  "releaseNotes": {
+    "repository": "cupcakearmy/cryptgeon",
+    "tagPattern": "v{version}",
+    "versioning": "upstream-calver",
+    "changelogPath": "CHANGELOG.md"
+  }
+}

@@ -1,0 +1,64 @@
+configuration:
+  public_url:
+    name: Public HTTPS URL
+    description: >-
+      Public base URL used in generated note links, for example https://notes.example.com.
+      Configure an HTTPS reverse proxy to optional port 8098 separately.
+  size_limit:
+    name: Note size limit
+    description: Maximum encrypted note or file size (byte-unit syntax, for example 4 MiB).
+  max_views:
+    name: Maximum views
+    description: Maximum number of times a note can be viewed before deletion.
+  max_expiration:
+    name: Maximum expiration (minutes)
+    description: Maximum note lifetime in minutes.
+  allow_advanced:
+    name: Allow advanced options
+    description: Allow users to choose note view and expiration limits.
+  allow_files:
+    name: Allow file uploads
+    description: Allow encrypted file attachments.
+  id_length:
+    name: Note ID length (bytes)
+    description: Length of generated note IDs; this does not change encryption strength.
+  verbosity:
+    name: Backend log level
+    description: Logging verbosity for the Cryptgeon backend.
+  cache_prefix:
+    name: Cache prefix
+    description: Prefix used to namespace Cryptgeon keys in Valkey.
+  cache_max_memory:
+    name: Valkey memory limit
+    description: RAM ceiling for the in-memory cache, for example 256mb.
+  extra_size_limit:
+    name: Extra data size limit (bytes)
+    description: Maximum size of metadata stored separately from the encrypted payload.
+  imprint_url:
+    name: Imprint URL
+    description: Optional URL to an externally hosted imprint page.
+  imprint_html:
+    name: Imprint HTML
+    description: Optional trusted HTML for the imprint page.
+  theme:
+    name: Theme
+    description: Customize branding and the note interface.
+    fields:
+      image:
+        name: Logo URL
+        description: Publicly reachable image URL for the header logo.
+      text:
+        name: Description text
+        description: Text displayed below the logo.
+      page_title:
+        name: Page title
+        description: Browser page title.
+      favicon:
+        name: Favicon URL
+        description: Publicly reachable URL for the favicon.
+      new_note_notice:
+        name: Show memory notice
+        description: Show that notes are stored temporarily in memory.
+      home_link:
+        name: Show home link
+        description: Show a home link in the footer.

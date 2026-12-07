@@ -1,0 +1,13 @@
+#!/command/with-contenv bashio
+set -euo pipefail
+
+CACHE_MAX_MEMORY="$(bashio::config 'cache_max_memory')"
+bashio::log.info "Starting RAM-only Valkey cache (limit: ${CACHE_MAX_MEMORY})."
+exec valkey-server \
+    --port 6379 \
+    --bind 127.0.0.1 \
+    --protected-mode yes \
+    --save "" \
+    --appendonly no \
+    --maxmemory "${CACHE_MAX_MEMORY}" \
+    --maxmemory-policy allkeys-lru
