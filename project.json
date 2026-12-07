@@ -1,3 +1,4 @@
 {
+  "apk_version_policy": "repository",
   "community_repository": "seb5594/Home-Assistant-Cryptgeon-App"
 }
