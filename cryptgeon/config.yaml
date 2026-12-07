@@ -12,7 +12,6 @@ boot: auto
 init: false
 ingress: true
 ingress_port: 8099
-ingress_entry: /
 panel_icon: mdi:note-text-outline
 panel_title: Cryptgeon
 watchdog: "http://[HOST]:8098/healthz"
