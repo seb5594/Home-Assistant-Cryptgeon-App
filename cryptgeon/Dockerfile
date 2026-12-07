@@ -2,7 +2,7 @@ ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
 ARG BUILD_VERSION=3.0.0-rc.4.2026.12.07
 ARG CRYPTGEON_VERSION=v3.0.0-rc.4
 
-FROM alpine:3.24 AS source
+FROM --platform=$BUILDPLATFORM alpine:3.24 AS source
 ARG CRYPTGEON_VERSION
 RUN apk add --no-cache curl tar \
     && curl -fsSL "https://github.com/cupcakearmy/cryptgeon/archive/refs/tags/${CRYPTGEON_VERSION}.tar.gz" -o /tmp/cryptgeon.tar.gz \
@@ -11,7 +11,7 @@ RUN apk add --no-cache curl tar \
     && rm -f /tmp/cryptgeon.tar.gz \
     && apk del curl tar
 
-FROM node:24.23.0-alpine3.24 AS frontend-builder
+FROM --platform=$BUILDPLATFORM node:24.23.0-alpine3.24 AS frontend-builder
 WORKDIR /src
 COPY --from=source /src .
 COPY frontend-patches/patch-ingress.cjs /tmp/patch-ingress.cjs
