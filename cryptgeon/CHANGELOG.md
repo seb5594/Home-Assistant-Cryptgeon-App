@@ -3,6 +3,7 @@
 ## 3.0.0-rc.4.2026.12.08.1
 
 * Fix SvelteKit fallback asset URLs for Home Assistant ingress and move the optional direct listener to port 5594.
+* Select the architecture-specific Home Assistant base image so BuildKit can fetch the platform manifest from GHCR.
 
 ## 3.0.0-rc.4.2026.12.08
 
