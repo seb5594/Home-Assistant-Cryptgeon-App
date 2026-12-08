@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0-rc.4.2026.12.08.1
+
+* Fix SvelteKit fallback asset URLs for Home Assistant ingress and move the optional direct listener to port 5594.
+
 ## 3.0.0-rc.4.2026.12.08
 
 * Rebuild Cryptgeon RC4 with the Home Assistant ingress fix.
