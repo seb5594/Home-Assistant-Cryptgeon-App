@@ -7,12 +7,11 @@
 
 <p align="center">
   <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fseb5594%2FHome-Assistant-Cryptgeon-App"><img src="https://img.shields.io/static/v1?label=Home%20Assistant&amp;message=Add%20app%20repository&amp;color=18BCF2&amp;logo=homeassistant&amp;logoColor=white&amp;style=for-the-badge" alt="Home Assistant" height="28"></a><br>
-  <a href="https://github.com/seb5594/Home-Assistant-Cryptgeon-App/releases/tag/v3.0.0-rc.4.2026.12.08"><img src="https://img.shields.io/static/v1?label=app%20version&amp;message=RC%204&amp;color=1877A5&amp;style=for-the-badge" alt="app version" height="28"></a>
-  <img src="https://img.shields.io/static/v1?label=image%20pulls&amp;message=8&amp;color=1877A5&amp;style=for-the-badge" alt="image pulls" height="28"><br>
+  <a href="https://github.com/seb5594/Home-Assistant-Cryptgeon-App/releases/tag/v3.0.0-rc.4.2026.12.08.1"><img src="https://img.shields.io/static/v1?label=app%20version&amp;message=RC%204&amp;color=1877A5&amp;style=for-the-badge" alt="app version" height="28"></a>
+  <img src="https://img.shields.io/static/v1?label=image%20pulls&amp;message=17&amp;color=1877A5&amp;style=for-the-badge" alt="image pulls" height="28"><br>
   <img src="https://img.shields.io/static/v1?label=stage&amp;message=experimental&amp;color=2F855A&amp;style=flat" alt="stage" height="20">
   <img src="https://img.shields.io/static/v1?label=ingress&amp;message=enabled&amp;color=7C3AED&amp;style=flat" alt="ingress" height="20">
-  <img src="https://img.shields.io/static/v1?label=arch%20%26%20size&amp;message=amd64%2022.2%20%C2%B7%20aarch64%2022.3%20MiB&amp;color=157F71&amp;style=flat" alt="arch &amp; size" height="20">
-  <a href="https://github.com/seb5594/home-assistant-base-multi-arch"><img src="https://img.shields.io/static/v1?label=base%20image&amp;message=3.25&amp;color=1877A5&amp;style=flat" alt="base image" height="20"></a><br>
+  <img src="https://img.shields.io/static/v1?label=arch%20%26%20size&amp;message=amd64%2022.2%20%C2%B7%20aarch64%2022.3%20MiB&amp;color=157F71&amp;style=flat" alt="arch &amp; size" height="20"><br>
   <a href="https://github.com/seb5594/Home-Assistant-Cryptgeon-App/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/seb5594/Home-Assistant-Cryptgeon-App/ci.yml?branch=main&amp;label=checks&amp;style=flat" alt="checks" height="20"></a>
   <a href="https://github.com/seb5594/Home-Assistant-Cryptgeon-App/issues"><img src="https://img.shields.io/github/issues/seb5594/Home-Assistant-Cryptgeon-App?label=issues&amp;style=flat" alt="issues" height="20"></a><br>
   <a href="https://paypal.me/seb5594"><img src="https://img.shields.io/static/v1?label=Support&amp;message=PayPal&amp;color=0070BA&amp;logo=paypal&amp;logoColor=white&amp;style=for-the-badge" alt="PayPal" height="24"></a>
