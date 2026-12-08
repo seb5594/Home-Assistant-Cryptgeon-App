@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0-rc.4.2026.12.08
+
+* Rebuild Cryptgeon RC4 with the Home Assistant ingress fix.
+
 ## 3.0.0-rc.4.2026.12.07
 
 * Initial Home Assistant App build for upstream `v3.0.0-rc.4`.
