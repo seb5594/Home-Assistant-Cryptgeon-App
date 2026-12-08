@@ -10,9 +10,9 @@ The app opens through Home Assistant ingress. It does not publish a host port by
 
 A share link created while using ingress is tied to the Home Assistant ingress URL and is intended for authenticated Home Assistant users. For public note links:
 
-1. Configure an HTTPS reverse proxy that reaches the app's optional direct listener on port `8098`.
+1. Configure an HTTPS reverse proxy that reaches the app's optional direct listener on port `5594`.
 2. In app configuration, set **Public HTTPS URL** to the public base URL, for example `https://notes.example.com` (or include the path prefix if your proxy strips that prefix before forwarding).
-3. Enable the optional `8098/tcp` port mapping only if your proxy needs to reach it.
+3. Enable the optional `5594/tcp` port mapping only if your proxy needs to reach it.
 
 The app itself serves HTTP. Terminate TLS at the reverse proxy. Keep the public listener behind that proxy and apply the access and rate limits appropriate for a public note service. A configured public URL only changes generated share links; it does not create DNS, TLS, or a reverse proxy.
 

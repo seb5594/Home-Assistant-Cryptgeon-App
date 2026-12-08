@@ -3,7 +3,7 @@ configuration:
     name: Öffentliche HTTPS-URL
     description: >-
       Basis-URL für erzeugte Notiz-Links, zum Beispiel https://notes.example.com.
-      Einen HTTPS-Reverse-Proxy zum optionalen Port 8098 separat einrichten.
+      Einen HTTPS-Reverse-Proxy zum optionalen Port 5594 separat einrichten.
   size_limit:
     name: Maximale Notizgröße
     description: Maximale Größe einer verschlüsselten Notiz oder Datei (Byte-Einheit, etwa 4 MiB).

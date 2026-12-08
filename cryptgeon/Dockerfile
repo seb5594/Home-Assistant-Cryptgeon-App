@@ -1,5 +1,5 @@
 ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
-ARG BUILD_VERSION=3.0.0-rc.4.2026.12.08
+ARG BUILD_VERSION=3.0.0-rc.4.2026.12.08.1
 ARG CRYPTGEON_VERSION=v3.0.0-rc.4
 
 FROM --platform=$BUILDPLATFORM alpine:3.24 AS source
@@ -15,11 +15,13 @@ FROM --platform=$BUILDPLATFORM node:24.23.0-alpine3.24 AS frontend-builder
 WORKDIR /src
 COPY --from=source /src .
 COPY frontend-patches/patch-ingress.cjs /tmp/patch-ingress.cjs
+COPY frontend-patches/patch-static-assets.cjs /tmp/patch-static-assets.cjs
 RUN corepack enable \
     && corepack prepare pnpm@11.5.0 --activate \
     && node /tmp/patch-ingress.cjs /src \
     && pnpm install --frozen-lockfile \
-    && pnpm run build
+    && pnpm run build \
+    && node /tmp/patch-static-assets.cjs /src
 
 FROM rust:1.95.0-alpine3.23 AS backend-builder
 RUN apk add --no-cache --virtual .build-deps build-base pkgconf openssl-dev perl
@@ -65,6 +67,6 @@ RUN chmod +x /opt/cryptgeon/cryptgeon \
     /etc/s6-overlay/s6-rc.d/cryptgeon/finish \
     /etc/s6-overlay/s6-rc.d/nginx/run
 
-EXPOSE 8098 8099
+EXPOSE 5594 8099
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-    CMD ["CMD-SHELL", "curl -fsS http://127.0.0.1:8098/healthz"]
+    CMD ["CMD-SHELL", "curl -fsS http://127.0.0.1:5594/healthz"]

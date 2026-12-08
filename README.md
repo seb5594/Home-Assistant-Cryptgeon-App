@@ -38,7 +38,7 @@ Cryptgeon is a self-hosted, ephemeral note and file-sharing service. This Home A
 2. Add `https://github.com/seb5594/Home-Assistant-Cryptgeon-App`.
 3. Install **Cryptgeon**, then open it from the app page. The default configuration uses ingress and does not publish a host port.
 
-For externally accessible share links, configure an HTTPS reverse proxy to optional app port `8098/tcp`, enable that port mapping in the app settings, and set **Public HTTPS URL** to the matching base URL. The URL option changes generated links; it does not configure DNS, TLS, or the reverse proxy. See [the app documentation](cryptgeon/DOCS.md).
+For externally accessible share links, configure an HTTPS reverse proxy to optional app port `5594/tcp`, enable that port mapping in the app settings, and set **Public HTTPS URL** to the matching base URL. The URL option changes generated links; it does not configure DNS, TLS, or the reverse proxy. See [the app documentation](cryptgeon/DOCS.md).
 
 ## Entwicklung / Development
 

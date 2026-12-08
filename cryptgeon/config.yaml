@@ -1,5 +1,5 @@
 name: Cryptgeon
-version: "3.0.0-rc.4.2026.12.08"
+version: "3.0.0-rc.4.2026.12.08.1"
 slug: cryptgeon
 description: "Ephemeral, client-side encrypted notes and file sharing from Home Assistant."
 url: https://github.com/seb5594/Home-Assistant-Cryptgeon-App
@@ -14,11 +14,11 @@ ingress: true
 ingress_port: 8099
 panel_icon: mdi:note-text-outline
 panel_title: Cryptgeon
-watchdog: "http://[HOST]:8098/healthz"
+watchdog: "http://[HOST]:5594/healthz"
 ports:
-  8098/tcp: null
+  5594/tcp: null
 ports_description:
-  8098/tcp: Optional direct HTTP listener for a trusted HTTPS reverse proxy
+  5594/tcp: Optional direct HTTP listener for a trusted HTTPS reverse proxy
 options:
   public_url: ""
   size_limit: 4 MiB

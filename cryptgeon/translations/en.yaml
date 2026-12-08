@@ -3,7 +3,7 @@ configuration:
     name: Public HTTPS URL
     description: >-
       Public base URL used in generated note links, for example https://notes.example.com.
-      Configure an HTTPS reverse proxy to optional port 8098 separately.
+      Configure an HTTPS reverse proxy to optional port 5594 separately.
   size_limit:
     name: Note size limit
     description: Maximum encrypted note or file size (byte-unit syntax, for example 4 MiB).
