@@ -87,4 +87,46 @@ replaceOnce('packages/frontend/src/lib/views/Footer.svelte', '<a href="/about">/
 replaceOnce('packages/frontend/src/lib/views/Footer.svelte', '<a href="/imprint">/imprint</a>', "<a href={appHref('/imprint')}>/imprint</a>")
 replaceOnce('packages/frontend/src/routes/imprint/+page.svelte', "\timport { goto } from '$app/navigation'", "\timport { goto } from '$app/navigation'\n\timport { appHref } from '$lib/home-assistant'")
 replaceOnce('packages/frontend/src/routes/imprint/+page.svelte', "goto('/about')", "goto(appHref('/about'))")
+const footerSource = `<script lang="ts">
+  import ThemeToggle from '$lib/ui/ThemeToggle.svelte'
+  import { appHref } from '$lib/home-assistant'
+  import { status } from '$lib/stores/status'
+</script>
+
+<footer class="cryptgeon-footer">
+  <div class="cryptgeon-native-links">
+    <ThemeToggle />
+    <nav>
+      {#if $status?.theme_home_link !== false}
+        <a href={appHref('/')}>/home</a>
+      {/if}
+      <a href={appHref('/about')}>/about</a>
+      {#if $status?.imprint_url}
+        <a href={$status.imprint_url} target="_blank" rel="noopener noreferrer">/imprint</a>
+      {:else if $status?.imprint_html}
+        <a href={appHref('/imprint')}>/imprint</a>
+      {/if}
+      <a href="https://github.com/cupcakearmy/cryptgeon" target="_blank" rel="noopener noreferrer">code</a>
+    </nav>
+  </div>
+  <div class="app-footer-actions">
+    <a class="app-footer-button" href="https://github.com/seb5594/Home-Assistant-Hub" target="_blank" rel="noopener noreferrer">Take a look at my other Home Assistant Projects!</a>
+    <a class="app-footer-button" href="https://PayPal.me/seb5594" target="_blank" rel="noopener noreferrer">☕ Support my work 🍺</a>
+  </div>
+  <div class="app-footer-attribution">
+    <a href="https://github.com/seb5594/Home-Assistant-Cryptgeon-App" target="_blank" rel="noopener noreferrer">Application developed by seb5594 (Sebastian Schmidt)</a>
+    <a href="https://github.com/seb5594" target="_blank" rel="noopener noreferrer">Made with ❤️‍🔥 in Germany 🇩🇪</a>
+  </div>
+</footer>
+
+<style>
+  .cryptgeon-footer { display:flex; flex-direction:column; gap:1rem; align-items:center; padding:1rem; position:fixed; bottom:0; right:0; width:100%; background-color:var(--ui-bg-0-85); backdrop-filter:blur(2px); }
+  .cryptgeon-native-links, .app-footer-actions, .app-footer-attribution { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.65rem 1rem; }
+  .cryptgeon-footer a { margin:0 .5rem; }
+  .cryptgeon-footer a.app-footer-button { border:1px solid currentColor; border-radius:999px; padding:.45rem 1.05rem; text-decoration:none; }
+  .cryptgeon-footer a:hover, .cryptgeon-footer a:focus-visible { text-decoration:underline; }
+  @media (max-width:560px) { .app-footer-actions, .app-footer-attribution { flex-direction:column; align-items:stretch; } }
+</style>
+`
+fs.writeFileSync(path.join(root, 'packages/frontend/src/lib/views/Footer.svelte'), footerSource, 'utf8')
 console.log('Patched the pinned upstream source for ingress and public share URLs.')
