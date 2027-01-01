@@ -1,6 +1,6 @@
 ARG BUILD_ARCH=amd64
-ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
-ARG BUILD_VERSION=3.0.0-rc.4.2026.12.08.1
+ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.12.0
+ARG BUILD_VERSION=3.0.0-rc.4.2027.01.01
 ARG CRYPTGEON_VERSION=v3.0.0-rc.4
 
 FROM --platform=$BUILDPLATFORM alpine:3.24 AS source
