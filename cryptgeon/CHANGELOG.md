@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0-rc.4.2027.01.01
+
+- Rebuild on the stable Home Assistant base image `3.25-2026.12.0`; keep the upstream application version unchanged.
+- Include the existing footer presentation update and multi-architecture base-image repair.
+
 ## 3.0.0-rc.4.2026.12.08.1
 
 * Fix SvelteKit fallback asset URLs for Home Assistant ingress and move the optional direct listener to port 5594.
