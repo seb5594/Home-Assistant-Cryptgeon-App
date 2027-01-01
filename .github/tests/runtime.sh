@@ -4,11 +4,12 @@
 set -eu
 
 fixture=$(mktemp -d)
+supervisor_pid=
 valkey_pid=
 app_pid=
 nginx_pid=
 cleanup() {
-    for pid in "$nginx_pid" "$app_pid" "$valkey_pid"; do
+    for pid in "$nginx_pid" "$app_pid" "$valkey_pid" "$supervisor_pid"; do
         if [ -n "$pid" ]; then
             kill "$pid" 2>/dev/null || true
             wait "$pid" 2>/dev/null || true
@@ -45,6 +46,43 @@ cat > /data/options.json <<'JSON'
 }
 JSON
 
+# Bashio 0.20 obtains app config from the Supervisor API, not from disk.
+# Serve only the expected read-only response using a separate loopback listener.
+# The mock has no real token, no published port, and no other API routes.
+response=$(jq -c '{result:"ok",data:.}' /data/options.json)
+cat > "$fixture/supervisor.conf" <<CONF
+pid $fixture/supervisor.pid;
+error_log stderr;
+worker_processes 1;
+events {}
+http {
+    access_log off;
+    server {
+        listen 127.0.0.1:18080;
+        location = /addons/self/options/config {
+            default_type application/json;
+            return 200 '$response';
+        }
+        location / { return 404; }
+    }
+}
+CONF
+nginx -c "$fixture/supervisor.conf" -g 'daemon off;' >"$fixture/supervisor.log" 2>&1 &
+supervisor_pid=$!
+export SUPERVISOR_API=http://127.0.0.1:18080
+unset SUPERVISOR_SOCKET SUPERVISOR_TOKEN
+export CACHE_DIR="$fixture/bashio-cache"
+attempt=0
+until curl --max-time 2 -fsS "$SUPERVISOR_API/addons/self/options/config" >"$fixture/response.json" 2>/dev/null; do
+    attempt=$((attempt + 1))
+    if [ "$attempt" -ge 15 ] || ! kill -0 "$supervisor_pid" 2>/dev/null; then
+        cat "$fixture/supervisor.log" >&2
+        exit 1
+    fi
+    sleep 1
+done
+jq -e --slurpfile options /data/options.json '.result == "ok" and .data == $options[0]' "$fixture/response.json" >/dev/null
+
 # Invoke bashio explicitly because the engine overrides the s6 entrypoint.
 bashio /etc/s6-overlay/s6-rc.d/valkey/run >"$fixture/valkey.log" 2>&1 &
 valkey_pid=$!
@@ -59,7 +97,7 @@ attempt=0
 until curl --max-time 2 -fsS http://127.0.0.1:5594/healthz >/dev/null 2>&1; do
     attempt=$((attempt + 1))
     if [ "$attempt" -ge 60 ] || ! kill -0 "$valkey_pid" "$app_pid" "$nginx_pid" 2>/dev/null; then
-        cat "$fixture/valkey.log" "$fixture/cryptgeon.log" "$fixture/nginx.log" >&2
+        cat "$fixture/supervisor.log" "$fixture/valkey.log" "$fixture/cryptgeon.log" "$fixture/nginx.log" >&2
         exit 1
     fi
     sleep 1
